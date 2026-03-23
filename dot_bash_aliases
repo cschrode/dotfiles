@@ -1,0 +1,29 @@
+# Soft reset working directory
+alias 'git-undo'='git reset --soft HEAD~1'
+
+# Hard reset working directory
+alias 'git-nuke'='git reset --hard HEAD~1'
+
+# Simple diff
+alias 'git-diff-main'='git !git diff $(git merge-base HEAD main)..HEAD'
+
+# Simple commit history
+alias 'git-lg'='git log --oneline --graph --decorate --all --abbrev-commit'
+
+# Single file contributors log
+alias 'git-who'='git shortlog -s -n --all --no-merges --'
+
+# Recent work branches
+alias 'git-recent'='git branch --sort=-committerdate --format="%(refname:short) (%(committerdate:relative))" --count=10'
+
+# Known-good commit quicksave
+alias 'git-wip'='git !git add -A && git commit -m "WIP"'
+
+# Unstage single file
+alias 'git-unstage'='git restore --staged'
+
+# Recommit with changes
+alias 'git-amend'='git commit --amend --no-edit'
+
+# Stash for later
+alias 'git-stash-all'='git stash push --include-untracked'
