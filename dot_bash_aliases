@@ -1,29 +1,29 @@
-# Soft reset working directory
-alias 'git-undo'='git reset --soft HEAD~1'
+# Soft reset working directory (keeps changes staged)
+alias git-undo='git reset --soft HEAD~1'
 
-# Hard reset working directory
-alias 'git-nuke'='git reset --hard HEAD~1'
+# Hard reset working directory (destroys uncommitted changes)
+alias git-nuke='git reset --hard HEAD~1'
 
-# Simple diff
-alias 'git-diff-main'='git !git diff $(git merge-base HEAD main)..HEAD'
+# Simple diff against main
+alias git-diff-main='git diff $(git merge-base HEAD main)..HEAD'
 
-# Simple commit history
-alias 'git-lg'='git log --oneline --graph --decorate --all --abbrev-commit'
+# Simple commit history (visual tree)
+alias git-lg='git log --oneline --graph --decorate --all --abbrev-commit'
 
-# Single file contributors log
-alias 'git-who'='git shortlog -s -n --all --no-merges --'
+# Single file contributors log (usage: git-who <filename>)
+alias git-who='git shortlog -s -n --all --no-merges --'
 
-# Recent work branches
-alias 'git-recent'='git branch --sort=-committerdate --format="%(refname:short) (%(committerdate:relative))" --count=10'
+# Recent work branches (top 10 by most recently modified)
+alias git-recent='git branch --sort=-committerdate --format="%(refname:short) (%(committerdate:relative))" --count=10'
 
 # Known-good commit quicksave
-alias 'git-wip'='git !git add -A && git commit -m "WIP"'
+alias git-wip='git add -A && git commit -m "WIP"'
 
-# Unstage single file
-alias 'git-unstage'='git restore --staged'
+# Unstage single file (usage: git-unstage <filename>)
+alias git-unstage='git restore --staged'
 
-# Recommit with changes
-alias 'git-amend'='git commit --amend --no-edit'
+# Adds to the previous commit without changing the message
+alias git-amend='git commit --amend --no-edit'
 
-# Stash for later
-alias 'git-stash-all'='git stash push --include-untracked'
+# Stash for later (includes untracked files)
+alias git-stash-all='git stash push --include-untracked'
